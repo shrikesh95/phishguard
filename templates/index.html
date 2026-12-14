@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Cybersecurity Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <canvas id="binaryCanvas" aria-hidden="true"></canvas>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="navbar">
+        <div class="logo">
+            PHISH<span>GUARD</span>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="tag hero-stagger-1">CYBERSECURITY INTELLIGENCE PLATFORM</p>
+
+            <h1 class="hero-stagger-2">
+                Stay Ahead of <br>
+                <span>Cyber Threats.</span>
+            </h1>
+
+            <p class="description hero-stagger-3">
+                Analyze suspicious URLs and detect potential
+                phishing indicators with PhishGuard.
+            </p>
+        </section>
+
+        <section class="scanner reveal">
+
+            <div class="scanner-heading">
+                <h2>URL Security Scanner</h2>
+                <p>Enter a URL for security analysis</p>
+            </div>
+
+            <form method="POST" id="scanForm">
+
+                <input
+                    type="text"
+                    name="url"
+                    id="urlInput"
+                    placeholder="https://example.com"
+                    maxlength="2048"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="scanButton">
+                    ANALYZE URL
+                </button>
+
+            </form>
+
+            {% if result %}
+
+            <div class="results">
+
+                <h2>Analysis Report</h2>
+
+                <div class="score" data-target="{{ result.score }}">
+                    {{ result.score }}<small>/100</small>
+                </div>
+
+                <h3>Risk Level: {{ result.risk }}</h3>
+
+                <p class="disclaimer">
+                    This score represents heuristic indicators,
+                    not a confirmed malware verdict.
+                </p>
+
+                <h3>Detected Indicators</h3>
+
+                <ul>
+                    {% for finding in result.findings %}
+                    <li>{{ finding }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+        
+<section class="scanner email-scanner reveal">
+
+    <div class="scanner-heading">
+        <h2>Email Phishing Scanner</h2>
+        <p>Paste suspicious email content for analysis</p>
+    </div>
+
+    <form method="POST" id="emailForm">
+
+        <textarea
+            name="email"
+            id="emailInput"
+            placeholder="Paste your email content here..."
+            rows="7"
+            autocomplete="off"
+            required
+        ></textarea>
+
+        <button type="submit" id="emailButton">
+            ANALYZE EMAIL
+        </button>
+
+    </form>
+
+    {% if email_result %}
+
+    <div class="results">
+
+        <h2>Email Analysis Report</h2>
+
+        <div class="score" data-target="{{ email_result.score }}">
+            {{ email_result.score }}<small>/100</small>
+        </div>
+
+        <h3>Risk Level: {{ email_result.risk }}</h3>
+
+        <h3>Detected Indicators</h3>
+
+        <ul>
+            {% for finding in email_result.findings %}
+            <li>{{ finding }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+        <section class="features">
+
+            <div class="feature-card reveal">
+                <h3>01 / URL ANALYSIS</h3>
+                <p>Inspect suspicious URL structures.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <h3>02 / THREAT DETECTION</h3>
+                <p>Identify potentially risky patterns.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <h3>03 / RISK ASSESSMENT</h3>
+                <p>Understand detected warning signs.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        PHISHGUARD © 2026
+        <p>made by SHRIKESH</p>
+    </footer>
+
+</body>
+</html>
